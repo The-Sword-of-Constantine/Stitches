@@ -41,7 +41,7 @@ ThreadNotify::FinalizedThreadNotify()
 
 VOID 
 ThreadNotify::ThreadNotifyRoutine(
-	IN HANDLE ProcessId, 
+	IN HANDLE ProcessId,	// 线程所处的进程PID，并不一定是创建线程的ThreadId
 	IN HANDLE ThreadId, 
 	IN BOOLEAN Create)
 {
@@ -52,6 +52,7 @@ ThreadNotify::ThreadNotifyRoutine(
 
 	if (Create)
 	{
+		// PsGetCurrentProcessId ： 创建线程的PID
 		if (LongToHandle(4) >= PsGetCurrentProcessId())
 		{
 			return;

@@ -1,4 +1,4 @@
-#include "Alpc.hpp"
+﻿#include "Alpc.hpp"
 #include "Common.h"
 
 extern LazyInstance<GlobalData> g_pGlobalData;
@@ -72,6 +72,9 @@ Alpc::NotifyOnConnect(
 		g_PortData->pClientPort = ClientPort;
 	}
 	g_PortData->pClientProcess = PsGetCurrentProcess();
+
+	// 这里需要一些操作，用于验证请求建立连接的进程是否合法化
+	// 避免造成漏洞攻击
 
 	return status;
 }
